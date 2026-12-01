@@ -94,7 +94,26 @@ Monster createRandomMonster() {
     return createMonster(monsterTypes[index]);
 }
 
-int getBaseDamageEnemy(const Monster& monster) {
+std::string getMonsterName(MonsterType monsterType) {
+    switch (monsterType)
+    {
+    case MonsterType::Goblin: 
+        return "Goblin";
+    case MonsterType::Skeleton:
+        return "Skeleton";
+    case MonsterType::Slime:
+        return "Slime";
+    case MonsterType::Ghost: 
+        return "Ghost";
+    case MonsterType::Golem:
+        return "Golem";
+    case MonsterType::Dragon:
+        return "Dragon";
+    }
+    return "Unknown";
+}
+
+int getBaseDamage(const Monster& monster) {
     return monster.weaponDamage + monster.stats.strength;
 }
 
@@ -106,6 +125,6 @@ void printMonster(const Monster& monster) {
     std::cout << "Agility: " << monster.stats.agility << '\n';
     std::cout << "Endurance: " << monster.stats.endurance << '\n';
     std::cout << "Total stats: " << monster.stats.endurance + monster.stats.strength + monster.stats.agility << '\n';
-    std::cout << "Damage: " << getBaseDamageEnemy(monster) << '\n';
+    std::cout << "Damage: " << getBaseDamage(monster) << '\n';
     std::cout << "Loot: " << monster.loot.name << '\n';
 }

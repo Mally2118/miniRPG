@@ -30,3 +30,5 @@ struct Monster
 Monster createMonster(MonsterType type);
 Monster createRandomMonster();
 void printMonster(const Monster& monster);
+int getBaseDamage(const Monster& monster);
+std::string getMonsterName(MonsterType monsterType);

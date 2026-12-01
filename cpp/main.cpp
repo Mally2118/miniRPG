@@ -1,6 +1,8 @@
 #include <iostream>
+
 #include "Character.h"
 #include "Monster.h"
+#include "Battle.h"
 
 int main() {
     int choice = 0;
@@ -31,6 +33,14 @@ int main() {
 
         Monster enemy = createRandomMonster();
         printMonster(enemy);
+
+        bool victory = startBattle(hero, enemy);
+
+        if (victory) {
+            std::cout << "\nYou won the battle!\n";
+        } else {
+            std::cout << "\nYou were defeated!\n";
+        }
 
         std::cout << "\nCreate a new character? (y/n): ";
         std::cin >> answer;
